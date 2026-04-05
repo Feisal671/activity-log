@@ -1,0 +1,17 @@
+{%  extends "base.html" %}
+{% block content %}
+<h2> Your Activities</h2>
+
+{% if activities %}
+    {% for activity in activities %}
+    <div class="activity">
+        <p><strong> {{ activity.day }}:</strong> {{ activity.description }}
+             |<a href="/edit/{{ activity.id }}">Edit</a> |
+              <a href="/delete/{{ activity.id }}">Delete</a></p>
+    </div>
+    {% endfor %}
+{% else %}
+    <p> No activities logged yet. </p> 
+{% endif %}
+
+{% endblock %}
